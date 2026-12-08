@@ -132,7 +132,7 @@ export default function Contact() {
             </label>
             <div className="av-preview">
               <p>{f.preview}</p>
-              <pre>{message}</pre>
+              <pre data-lenis-prevent>{message}</pre>
             </div>
             <button type="submit" className="av-btn av-btn-full">{f.send} <span aria-hidden="true">↗</span></button>
           </form>

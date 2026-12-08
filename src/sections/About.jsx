@@ -56,7 +56,7 @@ export default function About() {
             {T.about.body.map((p, i) => <p key={i}>{p}</p>)}
             <p className="av-agency">
               <span>{T.about.agency}</span>
-              <a href={contact.agency.url} target="_blank" rel="noreferrer">{contact.agency.handle}</a>
+              <a href={contact.agency.url} target="_blank" rel="noreferrer" className="av-agency-link">{contact.agency.handle}<span aria-hidden="true">↗</span></a>
             </p>
           </div>
         </div>

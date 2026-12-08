@@ -47,7 +47,11 @@ function Lightbox({ items, index, onClose, onGo }) {
       <button className="av-lb-btn next" onClick={(e) => { e.stopPropagation(); onGo(1) }} aria-label={T.gallery.next}>
         <span aria-hidden="true">→</span>
       </button>
-      <button className="av-lb-close" onClick={onClose} aria-label={T.gallery.close}>×</button>
+      <button className="av-lb-close" onClick={onClose} aria-label={T.gallery.close}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      </button>
     </div>,
     document.body,
   )
