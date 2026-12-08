@@ -1,0 +1,96 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { gallery, tr } from '../data'
+import { useLang } from '../i18n'
+import { lenis } from '../scroll'
+
+const CATS = ['all', 'ed', 'rw', 'ls']
+
+function Lightbox({ items, index, onClose, onGo }) {
+  const { T, lang } = useLang()
+  const touch = useRef(null)
+  const it = items[index]
+  useEffect(() => {
+    lenis.stop()
+    const key = (e) => {
+      if (e.key === 'Escape') onClose()
+      if (e.key === 'ArrowRight') onGo(1)
+      if (e.key === 'ArrowLeft') onGo(-1)
+    }
+    window.addEventListener('keydown', key)
+    return () => { window.removeEventListener('keydown', key); lenis.start() }
+  }, [onClose, onGo])
+  return createPortal(
+    <div
+      className="av-lb"
+      role="dialog"
+      aria-modal="true"
+      onClick={onClose}
+      onTouchStart={(e) => { touch.current = e.touches[0].clientX }}
+      onTouchEnd={(e) => {
+        if (touch.current == null) return
+        const dx = e.changedTouches[0].clientX - touch.current
+        if (Math.abs(dx) > 50) onGo(dx < 0 ? 1 : -1)
+        touch.current = null
+      }}
+    >
+      <figure onClick={(e) => e.stopPropagation()}>
+        <img key={it.img} src={it.img} alt={tr(it.credit, lang)} />
+        <figcaption>
+          <span>{String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span>
+          <em>{tr(it.credit, lang)}</em>
+        </figcaption>
+      </figure>
+      <button className="av-lb-btn prev" onClick={(e) => { e.stopPropagation(); onGo(-1) }} aria-label={T.gallery.prev}>←</button>
+      <button className="av-lb-btn next" onClick={(e) => { e.stopPropagation(); onGo(1) }} aria-label={T.gallery.next}>→</button>
+      <button className="av-lb-close" onClick={onClose} aria-label={T.gallery.close}>×</button>
+    </div>,
+    document.body,
+  )
+}
+
+export default function Gallery() {
+  const { T, lang } = useLang()
+  const [cat, setCat] = useState('all')
+  const [open, setOpen] = useState(null)
+  const items = cat === 'all' ? gallery : gallery.filter((g) => g.cat === cat)
+  const close = useCallback(() => setOpen(null), [])
+  const go = useCallback((d) => setOpen((i) => (i + d + items.length) % items.length), [items.length])
+
+  return (
+    <section className="av-gallery av-light" id="portfolio">
+      <div className="av-wrap">
+        <div className="av-gallery-head">
+          <div>
+            <p className="av-label rv">{T.gallery.label}</p>
+            <h2 className="av-h2 rv">{T.gallery.title}</h2>
+          </div>
+          <div className="rv">
+            <div className="av-chips" role="tablist">
+              {CATS.map((c) => (
+                <button
+                  key={c}
+                  role="tab"
+                  aria-selected={cat === c}
+                  className={`av-chip ${cat === c ? 'on' : ''}`}
+                  onClick={() => setCat(c)}
+                >
+                  {T.gallery[c]}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="av-masonry" key={cat}>
+          {items.map((g, i) => (
+            <button key={g.img} className="av-tile" onClick={() => setOpen(i)} style={{ '--d': `${(i % 8) * 45}ms` }}>
+              <img src={g.img} alt={tr(g.credit, lang)} loading="lazy" />
+              <span>{tr(g.credit, lang)}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      {open !== null && <Lightbox items={items} index={open} onClose={close} onGo={go} />}
+    </section>
+  )
+}
