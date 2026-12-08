@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { t } from './data'
 import { LangCtx, useLang } from './i18n'
 import { scrollTo, ScrollTrigger } from './scroll'
@@ -9,6 +9,7 @@ import Works from './sections/Works'
 import Gallery from './sections/Gallery'
 import Kit from './sections/Kit'
 import Contact from './sections/Contact'
+import Loader from './sections/Loader'
 
 const LINKS = [
   ['portfolio', '#portfolio'],
@@ -44,7 +45,11 @@ function Nav() {
   const go = (e, h) => { e.preventDefault(); scrollTo(h) }
   return (
     <nav className={`av-nav ${solid ? 'solid' : ''}`}>
-      <a href="#topo" className="av-logo" onClick={(e) => go(e, 0)}>ANAVOIG</a>
+      <a href="#topo" className="av-logo" onClick={(e) => go(e, 0)} aria-label="ANAVOIG — Giovana">
+        {'ANAVOIG'.split('').map((l, i) => (
+          <span key={i} aria-hidden="true" style={{ '--k': 6 - 2 * i, '--i': i }}>{l}</span>
+        ))}
+      </a>
       <ul className="av-nav-links">
         {LINKS.map(([k, h]) => (
           <li key={k}><a href={h} onClick={(e) => go(e, h)}>{T.nav[k]}</a></li>
@@ -57,6 +62,7 @@ function Nav() {
           aria-label={lang === 'pt' ? 'Switch to English' : 'Mudar para português'}
         >
           <span className={lang === 'pt' ? 'on' : ''}>PT</span>
+          <i aria-hidden="true" />
           <span className={lang === 'en' ? 'on' : ''}>EN</span>
         </button>
         <a href="#contato" className="av-btn av-btn-sm" onClick={(e) => go(e, '#contato')}>
@@ -108,9 +114,12 @@ export default function App() {
     return () => { clearTimeout(id) }
   }, [])
   useReveal(lang)
+  const [loading, setLoading] = useState(true)
+  const loaded = useCallback(() => setLoading(false), [])
 
   return (
     <LangCtx.Provider value={value}>
+      {loading && <Loader onDone={loaded} />}
       <Nav />
       <main>
         <Hero />
@@ -122,12 +131,14 @@ export default function App() {
         <Contact />
       </main>
       <footer className="av-footer">
-        <div className="av-footer-name" aria-hidden="true">ANAVOIG</div>
+        <svg className="av-footer-name" viewBox="0 0 1000 158" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+          <text x="500" y="146" textAnchor="middle" textLength="996" lengthAdjust="spacingAndGlyphs">ANAVOIG</text>
+        </svg>
         <div className="av-footer-row">
           <span>© {new Date().getFullYear()} Giovana Aguiar</span>
           <span>
             {value.T.footer.dev}{' '}
-            <a href="https://desenrola.sh" target="_blank" rel="noreferrer" className="av-desenrola">Desenrola</a>
+            <a href="https://bitsbyte.com.br/" target="_blank" rel="noreferrer" className="av-credit">BitsByte</a>
           </span>
         </div>
       </footer>

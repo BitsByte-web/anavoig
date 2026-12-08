@@ -34,6 +34,9 @@ function Lightbox({ items, index, onClose, onGo }) {
         touch.current = null
       }}
     >
+      <button className="av-lb-btn prev" onClick={(e) => { e.stopPropagation(); onGo(-1) }} aria-label={T.gallery.prev}>
+        <span aria-hidden="true">←</span>
+      </button>
       <figure onClick={(e) => e.stopPropagation()}>
         <img key={it.img} src={it.img} alt={tr(it.credit, lang)} />
         <figcaption>
@@ -41,8 +44,9 @@ function Lightbox({ items, index, onClose, onGo }) {
           <em>{tr(it.credit, lang)}</em>
         </figcaption>
       </figure>
-      <button className="av-lb-btn prev" onClick={(e) => { e.stopPropagation(); onGo(-1) }} aria-label={T.gallery.prev}>←</button>
-      <button className="av-lb-btn next" onClick={(e) => { e.stopPropagation(); onGo(1) }} aria-label={T.gallery.next}>→</button>
+      <button className="av-lb-btn next" onClick={(e) => { e.stopPropagation(); onGo(1) }} aria-label={T.gallery.next}>
+        <span aria-hidden="true">→</span>
+      </button>
       <button className="av-lb-close" onClick={onClose} aria-label={T.gallery.close}>×</button>
     </div>,
     document.body,

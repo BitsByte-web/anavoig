@@ -21,16 +21,16 @@ export default function Hero() {
     setTimeout(() => setReady(true), 1100)
   }, [])
 
-  // primeiro disparo automático quando o modelo carrega
-  const onReady = useCallback(() => {
-    if (fired.current) return
-    fired.current = true
-    setTimeout(fire, 900)
+  // a tela de carregamento espera o modelo e manda o primeiro disparo ('intro')
+  const onReady = useCallback(() => { flash.fire('strobe-ready') }, [])
+  useEffect(() => {
+    const off = flash.on('intro', () => { fired.current = true; fire() })
+    return off
   }, [fire])
 
-  // sem WebGL/lento: dispara mesmo assim
+  // segurança: se nada disparar (sem WebGL etc.), revela a foto mesmo assim
   useEffect(() => {
-    const id = setTimeout(() => { if (!fired.current) { fired.current = true; fire() } }, 3500)
+    const id = setTimeout(() => { if (!fired.current) { fired.current = true; fire() } }, 9500)
     return () => clearTimeout(id)
   }, [fire])
 

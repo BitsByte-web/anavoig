@@ -98,7 +98,10 @@ function StrobeModel({ channel, mode, onReady, onTap, follow, mobile }) {
   }, [gltf])
 
   useEffect(() => { onReady?.() }, [rig]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => flash.on(channel, () => { st.current.e = 1; st.current.lamp = 0 }), [channel])
+  useEffect(() => {
+    const off = flash.on(channel, () => { st.current.e = 1; st.current.lamp = 0 })
+    return off
+  }, [channel])
 
   const p = place(mode, viewport, mobile)
 
