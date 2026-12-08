@@ -132,7 +132,7 @@ function StrobeModel({ channel, mode, onReady, onTap, follow, mobile }) {
     <group ref={group}>
       <primitive
         object={rig.scene}
-        onClick={onTap ? (e) => { e.stopPropagation(); onTap() } : undefined}
+        onClick={onTap ? (e) => { e.stopPropagation(); if (e.delta <= 4) onTap() } : undefined}
       />
     </group>
   )

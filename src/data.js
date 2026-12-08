@@ -152,11 +152,13 @@ export const t = {
   pt: {
     nav: { portfolio: 'Portfólio', works: 'Trabalhos', card: 'Medidas', kit: 'Media kit', contact: 'Contato' },
     cta: 'Solicitar media kit',
+    menu: { open: 'Abrir menu', close: 'Fechar menu' },
     ctaShort: 'Media kit',
     hero: {
       kicker: 'Modelo · Belo Horizonte / São Paulo',
       line: 'Giovana Aguiar, lida ao contrário.',
       fire: 'Toque no flash para disparar',
+      fireTouch: 'Toque na foto para disparar',
       scroll: 'Role para disparar',
       ready: 'Pronto',
       charging: 'Carregando',
@@ -220,11 +222,13 @@ export const t = {
   en: {
     nav: { portfolio: 'Portfolio', works: 'Work', card: 'Stats', kit: 'Media kit', contact: 'Contact' },
     cta: 'Request media kit',
+    menu: { open: 'Open menu', close: 'Close menu' },
     ctaShort: 'Media kit',
     hero: {
       kicker: 'Model · Belo Horizonte / São Paulo',
       line: 'Giovana Aguiar, spelled backwards.',
       fire: 'Tap the strobe to fire',
+      fireTouch: 'Tap the photo to fire',
       scroll: 'Scroll to fire',
       ready: 'Ready',
       charging: 'Charging',

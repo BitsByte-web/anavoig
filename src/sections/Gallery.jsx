@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { gallery, tr } from '../data'
 import { useLang } from '../i18n'
 import { lenis } from '../scroll'
+import { imgSize } from '../imgsize'
 
 const CATS = ['all', 'ed', 'rw', 'ls']
 
@@ -92,7 +93,7 @@ export default function Gallery() {
         <div className="av-masonry" key={cat}>
           {items.map((g, i) => (
             <button key={g.img} className="av-tile" onClick={() => setOpen(i)} style={{ '--d': `${(i % 8) * 45}ms` }}>
-              <img src={g.img} alt={tr(g.credit, lang)} loading="lazy" />
+              <img src={g.img} alt={tr(g.credit, lang)} loading="lazy" width={imgSize[g.img]?.[0]} height={imgSize[g.img]?.[1]} />
               <span>{tr(g.credit, lang)}</span>
             </button>
           ))}

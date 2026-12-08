@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { t } from './data'
+import { createPortal } from 'react-dom'
+import { contact, t } from './data'
 import { LangCtx, useLang } from './i18n'
-import { scrollTo, ScrollTrigger } from './scroll'
+import { lenis, scrollTo, ScrollTrigger } from './scroll'
 import Hero from './sections/Hero'
 import Sequence from './sections/Sequence'
 import About from './sections/About'
@@ -33,18 +34,70 @@ function useReveal(dep) {
   }, [dep])
 }
 
+function LangToggle({ className = '' }) {
+  const { lang, setLang } = useLang()
+  return (
+    <button
+      className={`av-lang ${className}`}
+      onClick={() => setLang(lang === 'pt' ? 'en' : 'pt')}
+      aria-label={lang === 'pt' ? 'Switch to English' : 'Mudar para português'}
+    >
+      <span className={lang === 'pt' ? 'on' : ''}>PT</span>
+      <i aria-hidden="true" />
+      <span className={lang === 'en' ? 'on' : ''}>EN</span>
+    </button>
+  )
+}
+
+// Menu de tela cheia (celular e tablet). Vai num portal para não ficar preso ao blur do menu fixo.
+function Menu({ open, onClose, onGo }) {
+  const { T } = useLang()
+  useEffect(() => {
+    if (!open) return
+    lenis.stop()
+    const key = (e) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', key)
+    return () => { window.removeEventListener('keydown', key); lenis.start() }
+  }, [open, onClose])
+  return createPortal(
+    <div className={`av-menu ${open ? 'open' : ''}`} aria-hidden={!open} id="av-menu">
+      <ul>
+        {LINKS.map(([k, h], i) => (
+          <li key={k} style={{ '--i': i }}>
+            <a href={h} tabIndex={open ? 0 : -1} onClick={(e) => { e.preventDefault(); onGo(h) }}>
+              <small>{String(i + 1).padStart(2, '0')}</small>{T.nav[k]}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div className="av-menu-foot" style={{ '--i': LINKS.length }}>
+        <LangToggle />
+        <div className="av-menu-links">
+          <a href={`mailto:${contact.email}`} tabIndex={open ? 0 : -1}>{contact.email}</a>
+          <a href={contact.instagram.url} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>{contact.instagram.handle}</a>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  )
+}
+
 function Nav() {
-  const { T, lang, setLang } = useLang()
+  const { T } = useLang()
   const [solid, setSolid] = useState(false)
+  const [open, setOpen] = useState(false)
+  const close = useCallback(() => setOpen(false), [])
+  const goMenu = useCallback((h) => { setOpen(false); setTimeout(() => scrollTo(h), 60) }, [])
   useEffect(() => {
     const on = () => setSolid(window.scrollY > 40)
     on()
     window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
   }, [])
-  const go = (e, h) => { e.preventDefault(); scrollTo(h) }
+  const go = (e, h) => { e.preventDefault(); setOpen(false); scrollTo(h) }
   return (
-    <nav className={`av-nav ${solid ? 'solid' : ''}`}>
+    <>
+    <nav className={`av-nav ${solid ? 'solid' : ''} ${open ? 'menu-open' : ''}`}>
       <a href="#topo" className="av-logo" onClick={(e) => go(e, 0)} aria-label="ANAVOIG — Giovana">
         {'ANAVOIG'.split('').map((l, i) => (
           <span key={i} aria-hidden="true" style={{ '--k': 6 - 2 * i, '--i': i }}>{l}</span>
@@ -56,20 +109,23 @@ function Nav() {
         ))}
       </ul>
       <div className="av-nav-right">
-        <button
-          className="av-lang"
-          onClick={() => setLang(lang === 'pt' ? 'en' : 'pt')}
-          aria-label={lang === 'pt' ? 'Switch to English' : 'Mudar para português'}
-        >
-          <span className={lang === 'pt' ? 'on' : ''}>PT</span>
-          <i aria-hidden="true" />
-          <span className={lang === 'en' ? 'on' : ''}>EN</span>
-        </button>
+        <LangToggle className="av-nav-lang" />
         <a href="#contato" className="av-btn av-btn-sm" onClick={(e) => go(e, '#contato')}>
           <span className="av-hide-sm">{T.cta}</span><span className="av-show-sm">{T.ctaShort}</span>
         </a>
+        <button
+          className={`av-burger ${open ? 'open' : ''}`}
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          aria-controls="av-menu"
+          aria-label={open ? T.menu.close : T.menu.open}
+        >
+          <span /><span />
+        </button>
       </div>
     </nav>
+    <Menu open={open} onClose={close} onGo={goMenu} />
+    </>
   )
 }
 
