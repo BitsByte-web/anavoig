@@ -3,7 +3,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-ARG VITE_SITE_URL=https://anavoig.desenrola.sh
+ARG VITE_SITE_URL=https://anavoig.vercel.app
 ENV VITE_SITE_URL=$VITE_SITE_URL
 RUN npm run build
 
