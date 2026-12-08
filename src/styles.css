@@ -358,11 +358,10 @@ html.av-loading { overflow: hidden; }
 
   .av-works { padding: 140px 0 110px; }
   .av-index { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4vw; }
-  .av-index-row { grid-template-columns: 40px minmax(0, 1fr) 52px; grid-template-rows: auto auto; grid-template-areas: 'n name thumb' 'n detail thumb'; align-items: center; padding: 18px 0; row-gap: 6px; }
-  .av-index-n { align-self: start; padding-top: 6px; color: var(--mute); }
-  .av-index-name { font-size: clamp(26px, 2.8vw, 46px); align-self: end; }
-  .av-index-detail { align-self: start; font-size: 17px; }
-  .av-index-thumb { width: 52px; height: 66px; }
+  .av-index-row { grid-template-columns: 80px minmax(0, 1fr); column-gap: 22px; padding: 18px 0; }
+  .av-index-name { font-size: clamp(26px, 2.8vw, 46px); }
+  .av-index-detail { font-size: 17px; }
+  .av-index-thumb { width: 80px; height: 100px; }
 
   .av-gallery { padding: 140px 0 110px; }
   .av-gallery-head { grid-template-columns: 1fr auto; align-items: end; margin-bottom: 36px; }
