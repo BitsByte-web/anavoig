@@ -129,30 +129,6 @@ function Nav() {
   )
 }
 
-function MobileBar() {
-  const { T } = useLang()
-  const [show, setShow] = useState(false)
-  useEffect(() => {
-    let past = false
-    let contactOn = false
-    const upd = () => setShow(past && !contactOn)
-    const on = () => { past = window.scrollY > window.innerHeight * 0.7; upd() }
-    const io = new IntersectionObserver(([e]) => { contactOn = e.isIntersecting; upd() }, { threshold: 0.05 })
-    const el = document.getElementById('contato')
-    if (el) io.observe(el)
-    window.addEventListener('scroll', on, { passive: true })
-    return () => { window.removeEventListener('scroll', on); io.disconnect() }
-  }, [])
-  return (
-    <div className={`av-bar ${show ? 'on' : ''}`}>
-      <a href="#contato" className="av-btn av-btn-full" onClick={(e) => { e.preventDefault(); scrollTo('#contato') }}>
-        {T.cta}
-      </a>
-    </div>
-  )
-}
-
-
 export default function App() {
   const [lang, setLangState] = useState(() => {
     const saved = typeof localStorage !== 'undefined' && localStorage.getItem('av-lang')
@@ -198,7 +174,6 @@ export default function App() {
           </span>
         </div>
       </footer>
-      <MobileBar />
     </LangCtx.Provider>
   )
 }
