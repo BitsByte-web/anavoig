@@ -18,6 +18,8 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--ink); color: #f4f4f2; }
 body { font-family: var(--sans); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+/* Safari: overflow hidden no body quebra o position: sticky; clip corta sem criar área de rolagem */
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }

@@ -9,6 +9,9 @@ function seoFiles(site) {
 }
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const site = (process.env.VITE_SITE_URL || env.VITE_SITE_URL || '').replace(/\/$/, '')
-  return { plugins: [react(), seoFiles(site)] }
+  // no Vercel, o domínio de produção do projeto manda (evita variável antiga no painel)
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : ''
+  const site = (vercel || process.env.VITE_SITE_URL || env.VITE_SITE_URL || '').replace(/\/$/, '')
+  const siteHtml = { name: 'site-url', transformIndexHtml: { order: 'pre', handler: (html) => html.replaceAll('%VITE_SITE_URL%', site) } }
+  return { plugins: [siteHtml, react(), seoFiles(site)] }
 })
